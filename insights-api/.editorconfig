@@ -1,0 +1,31 @@
+root = true
+
+[*.{json,csproj,props,yml,yaml}]
+indent_size = 2
+
+[*.cs]
+indent_style = space
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+
+# Hot paths use [LoggerMessage] source-generated logging; elsewhere plain ILogger calls are fine.
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA1873.severity = suggestion
+# Literal strings in log/exception messages are deliberate (no localisation needed).
+dotnet_diagnostic.CA1303.severity = none
+# ConfigureAwait is irrelevant in ASP.NET Core (no SynchronizationContext).
+dotnet_diagnostic.CA2007.severity = none
+# "Signed", "Long" etc. are meaningful domain words here.
+dotnet_diagnostic.CA1720.severity = none
+# Interfaces in signatures read better; the micro-optimisation is not worth it.
+dotnet_diagnostic.CA1859.severity = suggestion
+
+[tests/**.cs]
+# Test names read as sentences.
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1822.severity = none
+dotnet_diagnostic.CA1515.severity = none
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA1305.severity = none

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Infrastructure = adapters for the ports declared in Application (Kafka, disk spool, tenant directory). -->
+  <ItemGroup>
+    <ProjectReference Include="..\RetailMedia.Ingestion.Application\RetailMedia.Ingestion.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Hosting (BackgroundService), Options binding and health checks. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
+  </ItemGroup>
+</Project>

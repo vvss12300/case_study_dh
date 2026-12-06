@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RetailMedia.Ingestion.Api/RetailMedia.Ingestion.Api.csproj" />
+    <Project Path="src/RetailMedia.Ingestion.Application/RetailMedia.Ingestion.Application.csproj" />
+    <Project Path="src/RetailMedia.Ingestion.Domain/RetailMedia.Ingestion.Domain.csproj" />
+    <Project Path="src/RetailMedia.Ingestion.Infrastructure/RetailMedia.Ingestion.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RetailMedia.Ingestion.IntegrationTests/RetailMedia.Ingestion.IntegrationTests.csproj" />
+    <Project Path="tests/RetailMedia.Ingestion.UnitTests/RetailMedia.Ingestion.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,43 @@
+### Collector - sample requests (VS Code "REST Client" or Visual Studio / Rider .http support)
+### Start the service first:  dotnet run --project src/RetailMedia.Ingestion.Api
+@host = http://localhost:5080
+
+### 1. Browser SDK batch (write key + allowed origin) -> 200
+POST {{host}}/v1/events
+Content-Type: application/json
+X-Write-Key: wk_acme_demo_123
+Origin: https://shop.acme.example
+
+{
+  "events": [
+    { "eventId": "{{$guid}}", "type": "ad_impression", "occurredAt": "{{$datetime iso8601}}",
+      "userId": "user-1", "campaignId": "8812331", "consent": true },
+    { "eventId": "{{$guid}}", "type": "ad_click", "occurredAt": "{{$datetime iso8601}}",
+      "userId": "user-1", "campaignId": "8812331", "clickId": "clk-1", "consent": true },
+    { "eventId": "{{$guid}}", "type": "add_to_cart", "occurredAt": "{{$datetime iso8601}}",
+      "userId": "user-1", "sku": "SKU-123", "quantity": 1, "unitPrice": 299, "currency": "GBP",
+      "clickId": "clk-1", "consent": true, "pageUrl": "https://shop.acme.example/p/123?email=jane@example.com" }
+  ]
+}
+
+### 2. One invalid event (missing campaignId) -> 200, listed in "rejected"
+POST {{host}}/v1/events
+Content-Type: application/json
+X-Write-Key: wk_acme_demo_123
+Origin: https://shop.acme.example
+
+{ "events": [ { "eventId": "{{$guid}}", "type": "ad_click", "occurredAt": "{{$datetime iso8601}}", "consent": true } ] }
+
+### 3. Origin not on the tenant's allow list -> 401
+POST {{host}}/v1/events
+Content-Type: application/json
+X-Write-Key: wk_acme_demo_123
+Origin: https://evil.example
+
+{ "events": [ { "eventId": "{{$guid}}", "type": "page_view", "occurredAt": "{{$datetime iso8601}}", "consent": true } ] }
+
+### 4. Inspect what was "written to Kafka" (Development + InMemory provider only)
+GET {{host}}/debug/published
+
+### 5. Health
+GET {{host}}/health/ready

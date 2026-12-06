@@ -1,0 +1,44 @@
+### Insights API - sample requests (VS Code "REST Client" or Visual Studio / Rider .http support)
+### Start the service first:  dotnet run --project src/RetailMedia.Insights.Api
+@host = http://localhost:5090
+
+### 0. Get a development token for tenant "acme" (Development environment only)
+# @name token
+POST {{host}}/dev/token
+Content-Type: application/json
+
+{ "tenantId": "acme" }
+
+###
+@auth = Bearer {{token.response.body.access_token}}
+
+### 1. The worked example from the design: crosses F -> status "mixed"
+GET {{host}}/v1/ad/8812331/clicks?from=2026-11-01&to=2026-12-05
+Authorization: {{auth}}
+
+### 2. Impressions, daily series
+GET {{host}}/v1/ad/8812331/impressions?from=2026-11-20&to=2026-12-05&granularity=day
+Authorization: {{auth}}
+
+### 3. Click to basket, final numbers only (billing) -> status "final", accuracy "exact"
+GET {{host}}/v1/ad/8812331/clickToBasket?from=2026-11-01&to=2026-11-30&mode=final
+Authorization: {{auth}}
+
+### 4. Live part only (ad pacing) -> status "provisional"
+GET {{host}}/v1/ad/8812331/clicks?from=2026-12-05&to=2026-12-05&mode=live
+Authorization: {{auth}}
+
+### 5. Older than 13 months -> SQL warehouse tier, exact
+GET {{host}}/v1/ad/8812331/clicks?from=2025-06-01&to=2025-06-30
+Authorization: {{auth}}
+
+### 6. Another tenant's campaign -> 404 (globex owns 7700001; acme cannot see it)
+GET {{host}}/v1/ad/7700001/clicks?from=2026-12-01&to=2026-12-05
+Authorization: {{auth}}
+
+### 7. Invalid range -> 400 problem details with "code": "INVALID_RANGE"
+GET {{host}}/v1/ad/8812331/clicks?from=2026-12-05&to=2026-12-01
+Authorization: {{auth}}
+
+### 8. No token -> 401
+GET {{host}}/v1/ad/8812331/clicks?from=2026-12-01&to=2026-12-05

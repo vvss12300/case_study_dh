@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Infrastructure = adapters for the ports declared in Application (Lakebase, SQL warehouse, Redis, in-memory demo store). -->
+  <ItemGroup>
+    <ProjectReference Include="..\RetailMedia.Insights.Application\RetailMedia.Insights.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Options binding, IMemoryCache, HttpClientFactory and health checks. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="11.0.0" />
+    <PackageReference Include="Polly.Core" Version="8.9.1" />
+    <PackageReference Include="StackExchange.Redis" Version="3.5.0" />
+  </ItemGroup>
+</Project>
